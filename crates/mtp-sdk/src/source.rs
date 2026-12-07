@@ -205,7 +205,7 @@ impl Client {
             .user_agent(concat!(
                 "mtp-sdk/",
                 env!("CARGO_PKG_VERSION"),
-                " (+https://github.com/tiennm99dev/mtplayer)"
+                " (+https://github.com/bymiti/mtplayer)"
             ))
             .tls_config(
                 TlsConfig::builder()
