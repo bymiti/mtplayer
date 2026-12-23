@@ -45,11 +45,13 @@ With the Android 17 Google Play image, one run each.
 | SuperTuxKart tutorial, ARM64, 1600x900, 20 s | 51 FPS | 61 FPS |
 | Two instances with a game open | froze | both ready after 86 s |
 
-One replayed tap moved both games to the same next screen.
+Live test in two instances: a replayed tap, a mapped key pressed through Windows, and a
+mouse click each left both games on the same screen, pixel for pixel. The marks and the
+editor's bar were drawn in the right places.
 
 ## Left
 
-1. Test the keyboard and mouse hooks, the marks and the editor by playing. Their logic is
-   tested, but not yet with a real keyboard.
+1. Play with it. Mouse look, the joystick, aimed skills, adding keys in the editor, and
+   recording have passed only automated tests, not yet a real game.
 2. Measure input delay (criterion 3).
 3. Gamepad, then the rest of the table.
