@@ -48,7 +48,7 @@ fn status_on_an_empty_home_succeeds_and_creates_nothing() {
     assert_eq!(output.status.code(), Some(0), "{}", stderr(&output));
     let text = stdout(&output);
     assert!(text.contains("(--home)"), "{text}");
-    assert!(text.contains("set 37.2.13-36r2-4d7268a-829c076"), "{text}");
+    assert!(text.contains("set 37.3.10-36r7-7599293-16fa3c4"), "{text}");
     assert!(
         text.contains("license  android-sdk-license not accepted"),
         "{text}"
@@ -65,7 +65,7 @@ fn status_json_can_be_parsed() {
     let output = mtp(home.path(), &["sdk", "status", "--json"]);
     assert_eq!(output.status.code(), Some(0));
     let value: serde_json::Value = serde_json::from_slice(&output.stdout).unwrap();
-    assert_eq!(value["set"], "37.2.13-36r2-4d7268a-829c076");
+    assert_eq!(value["set"], "37.3.10-36r7-7599293-16fa3c4");
     assert_eq!(value["ok"], true);
 }
 
@@ -195,7 +195,7 @@ fn remove_of_a_set_that_is_not_there_reports_nothing_to_do() {
     let home = temp_home();
     let output = mtp(
         home.path(),
-        &["sdk", "remove", "37.2.13-36r2-4d7268a-829c076"],
+        &["sdk", "remove", "37.3.10-36r7-7599293-16fa3c4"],
     );
     assert_eq!(output.status.code(), Some(0), "{}", stderr(&output));
     assert!(stdout(&output).contains("nothing to remove"));
@@ -244,7 +244,7 @@ fn the_hash_comes_only_together_with_the_text_it_stands_for() {
 #[test]
 fn a_set_id_naming_another_roots_leases_is_a_usage_error() {
     let home = temp_home();
-    let set = "37.2.13-36r2-4d7268a-829c076";
+    let set = "37.3.10-36r7-7599293-16fa3c4";
     let leases = home.path().join("sdk").join(format!("{set}.leases"));
     std::fs::create_dir_all(&leases).unwrap();
     std::fs::write(leases.join("instance-a"), b"{}").unwrap();

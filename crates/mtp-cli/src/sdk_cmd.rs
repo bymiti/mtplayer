@@ -34,7 +34,8 @@ struct Context {
     manifest_source: String,
 }
 
-fn context(home: Option<PathBuf>, manifest: Option<PathBuf>) -> Result<Context> {
+/// The home folder to use, and where that choice came from.
+pub fn resolve_home(home: Option<PathBuf>) -> Result<(PathBuf, &'static str)> {
     let (home, home_source) = match (
         home,
         std::env::var_os("MTPLAYER_HOME"),
@@ -57,16 +58,26 @@ fn context(home: Option<PathBuf>, manifest: Option<PathBuf>) -> Result<Context> 
         path: home.clone(),
         source,
     })?;
-    let policy = SourcePolicy::production();
-    let (manifest, manifest_source) = match manifest {
+    Ok((home, home_source))
+}
+
+/// The pins to use, and where they came from.
+pub fn load_manifest(manifest: Option<PathBuf>) -> Result<(Manifest, String)> {
+    Ok(match manifest {
         Some(path) => (
-            Manifest::from_path(&path, &policy)?,
+            Manifest::from_path(&path, &SourcePolicy::production())?,
             path.display().to_string(),
         ),
         None => (Manifest::embedded()?, "embedded".to_string()),
-    };
+    })
+}
+
+fn context(home: Option<PathBuf>, manifest: Option<PathBuf>) -> Result<Context> {
+    let (home, home_source) = resolve_home(home)?;
+    let (manifest, manifest_source) = load_manifest(manifest)?;
+    let client = Client::new(SourcePolicy::production());
     Ok(Context {
-        installer: Installer::new(Home::new(home), manifest, Client::new(policy)),
+        installer: Installer::new(Home::new(home), manifest, client),
         home_source,
         manifest_source,
     })

@@ -294,16 +294,19 @@ mod tests {
     #[test]
     fn embedded_manifest_is_valid_and_pins_only_what_the_product_needs() {
         let m = Manifest::embedded().unwrap();
-        assert_eq!(m.set.as_str(), "37.2.13-36r2-4d7268a-829c076");
+        assert_eq!(m.set.as_str(), "37.3.10-36r7-7599293-16fa3c4");
         let paths: Vec<_> = m.packages.iter().map(|p| p.path.as_str()).collect();
         assert_eq!(
             paths,
-            ["emulator", "system-images;android-36;default;x86_64"]
+            [
+                "emulator",
+                "system-images;android-36;google_apis_playstore;x86_64"
+            ]
         );
         assert_eq!(m.packages[0].install_dir(), "emulator");
         assert_eq!(
             m.packages[1].install_dir(),
-            "system-images/android-36/default/x86_64"
+            "system-images/android-36/google_apis_playstore/x86_64"
         );
     }
 
@@ -336,9 +339,9 @@ mod tests {
 
     #[test]
     fn a_set_that_does_not_match_the_pins_is_refused() {
-        for set in ["37.2.13-36r3-4d7268a-829c076", "37.2.13-36r2"] {
+        for set in ["37.3.10-36r8-7599293-16fa3c4", "37.3.10-36r7"] {
             let err = with(
-                r#""set": "37.2.13-36r2-4d7268a-829c076""#,
+                r#""set": "37.3.10-36r7-7599293-16fa3c4""#,
                 &format!(r#""set": "{set}""#),
             )
             .unwrap_err();
@@ -386,7 +389,7 @@ mod tests {
     #[test]
     fn traversal_in_a_package_path_is_refused() {
         let err = with(
-            r#""path": "system-images;android-36;default;x86_64""#,
+            r#""path": "system-images;android-36;google_apis_playstore;x86_64""#,
             r#""path": "system-images;android-36;..;x86_64""#,
         )
         .unwrap_err();
@@ -395,7 +398,7 @@ mod tests {
 
     #[test]
     fn a_bad_hex_length_is_refused() {
-        assert!(with("4d7268aa7787c640ad892844e6c9a5f159e91ad3", "4d72").is_err());
+        assert!(with("7599293267e61ce67423f87848ff8219da09258b", "7599").is_err());
     }
 
     #[test]
@@ -405,7 +408,7 @@ mod tests {
 
     #[test]
     fn set_id_rules() {
-        assert!(SetId::parse("37.2.13-36r2-4d7268a-829c076").is_ok());
+        assert!(SetId::parse("37.3.10-36r7-7599293-16fa3c4").is_ok());
         for bad in ["", "a1", "1/2", "1\\2", "1.", &"1".repeat(65), "1 2"] {
             assert!(SetId::parse(bad).is_err(), "{bad}");
         }

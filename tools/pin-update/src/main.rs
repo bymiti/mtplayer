@@ -489,11 +489,8 @@ mod tests {
             &serde_json::to_value(&changed).unwrap(),
         );
         assert_eq!(lines.len(), 2, "{lines:?}");
-        assert!(
-            lines
-                .iter()
-                .any(|l| l.starts_with("packages[0].size: 455344678 -> 1"))
-        );
+        let size = format!("packages[0].size: {} -> 1", current.packages[0].size);
+        assert!(lines.iter().any(|l| l.starts_with(&size)), "{lines:?}");
         assert!(lines.iter().any(|l| l.contains("magisk.tag")));
         assert!(
             differences(

@@ -1,0 +1,21 @@
+[package]
+name = "mtp-engine"
+description = "Runs an Android instance on Google's stock emulator, and installs and opens apps in it."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+[dependencies]
+mtp-adb = { path = "../mtp-adb" }
+mtp-sdk = { path = "../mtp-sdk" }
+serde.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
+windows-sys = { workspace = true, features = ["Win32_Foundation", "Win32_System_Threading"] }
+zip.workspace = true
+
+[dev-dependencies]
+tempfile.workspace = true

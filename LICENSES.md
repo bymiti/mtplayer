@@ -20,8 +20,8 @@ The terms of use that follow from the Android SDK License are stated in
 
 | Component | Version pinned in packages/manifest.json | License | Source |
 | --- | --- | --- | --- |
-| Android Emulator (`emulator`) | 37.2.13, channel-0 | Android SDK License | dl.google.com |
-| Android 16 system image (`system-images;android-36;default;x86_64`) | revision 2, channel-0 | Android SDK License | dl.google.com |
+| Android Emulator (`emulator`) | 37.3.10, channel-0 | Android SDK License | dl.google.com |
+| Android 16 system image with Google Play (`system-images;android-36;google_apis_playstore;x86_64`) | revision 7, channel-0 | Android SDK License | dl.google.com |
 | Android SDK Platform-Tools (`platform-tools`) | spike only, not pinned (the spike uses 37.0.1, channel-0) | Android SDK License | dl.google.com |
 | Android SDK Build-Tools (`build-tools;36.1.0`) | spike only, not pinned | Android SDK License | dl.google.com |
 | Android SDK Platform (`platforms;android-36`) | spike only, not pinned | Android SDK License | dl.google.com |
@@ -37,7 +37,7 @@ small app. The product does not download or use them. Each SDK root holds an
 empty `platform-tools` folder, because the emulator refuses a root without one,
 but it never holds a file from that package.
 
-The current pinned set is `37.2.13-36r2-4d7268a-829c076`. The exact URLs, sizes and
+The current pinned set is `37.3.10-36r7-7599293-16fa3c4`. The exact URLs, sizes and
 hashes are in [`packages/manifest.json`](packages/manifest.json). The spike keeps its own pins
 in [`spike/packages.pin.json`](spike/packages.pin.json).
 
@@ -50,17 +50,18 @@ that license.
 
 ## Rust dependencies
 
-`mtp.exe` and `pin-update.exe` compile in 85 third-party Rust crates on Windows x64.
+`mtp.exe` and `pin-update.exe` compile in 111 third-party Rust crates on Windows x64.
 This summary comes from `cargo metadata`, and it counts different spellings of the
 same terms together.
 
 | License terms | Crates |
 | --- | --- |
-| MIT or Apache-2.0 | 64 |
+| MIT or Apache-2.0 | 86 |
 | Unlicense or MIT | 9 |
-| MIT | 4 |
+| MIT | 7 |
 | ISC (`rustls-webpki`, `untrusted`) | 2 |
 | Apache-2.0 or ISC or MIT (`rustls`) | 1 |
+| BSD-2-Clause or Apache-2.0 or MIT (`zerocopy`) | 1 |
 | Apache-2.0 and ISC (`ring`) | 1 |
 | (MIT or Apache-2.0) and Unicode-3.0 (`unicode-ident`) | 1 |
 | BSD-3-Clause (`subtle`) | 1 |
@@ -68,7 +69,7 @@ same terms together.
 | Zlib (`zlib-rs`) | 1 |
 
 All of these terms are compatible with MTPlayer's Apache-2.0 license, and none of them
-carries a copyleft obligation. Five more crates are resolved only for tests and build
+carries a copyleft obligation. A few more crates are resolved only for tests and build
 scripts, and each of those is under MIT or Apache-2.0. A release has to carry the
 notices these licenses require.
 

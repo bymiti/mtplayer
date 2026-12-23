@@ -1,5 +1,6 @@
 //! The `mtp` command line.
 
+mod play_cmd;
 mod prompt;
 mod sdk_cmd;
 
@@ -13,7 +14,7 @@ use mtp_sdk::{Authority, SetId};
 #[command(
     name = "mtp",
     version,
-    about = "MTPlayer: an Android emulator manager for app testing"
+    about = "MTPlayer: runs Android games and apps on Windows"
 )]
 struct Cli {
     /// The MTPlayer home folder. Defaults to MTPLAYER_HOME, then %LOCALAPPDATA%\MTPlayer.
@@ -28,11 +29,26 @@ struct Cli {
 
 #[derive(Subcommand)]
 enum Command {
+    /// Start Android, and install and open an app in it.
+    Play(PlayArgs),
+    /// Shut Android down.
+    Stop,
     /// Manage Google's packages and the Magisk binary.
     Sdk {
         #[command(subcommand)]
         command: SdkCommand,
     },
+}
+
+#[derive(Args)]
+struct PlayArgs {
+    /// An APK, XAPK, APKS or APKM file, or the package name of an installed app. Without
+    /// it, only Android opens, with the Play Store.
+    app: Option<String>,
+    /// Use an Android SDK that is already on this PC instead of `mtp sdk install`. It is
+    /// only read.
+    #[arg(long, value_name = "DIR")]
+    sdk: Option<PathBuf>,
 }
 
 #[derive(Subcommand)]
@@ -96,7 +112,7 @@ impl From<OnBehalfOf> for Authority {
 #[derive(Args)]
 #[command(group = clap::ArgGroup::new("target").required(true))]
 struct RemoveArgs {
-    /// The set to remove, such as 37.2.13-36r2-4d7268a-829c076.
+    /// The set to remove, such as 37.3.10-36r7-7599293-16fa3c4.
     #[arg(group = "target", value_parser = |s: &str| SetId::parse(s).map_err(|e| e.to_string()))]
     set: Option<SetId>,
     /// Remove every root that is neither current nor leased, and old Magisk versions.
@@ -122,6 +138,8 @@ struct LicenseArgs {
 fn main() -> ExitCode {
     let cli = Cli::parse();
     match cli.command {
+        Command::Play(args) => play_cmd::play(cli.home, cli.manifest, args),
+        Command::Stop => play_cmd::stop(cli.home),
         Command::Sdk { command } => sdk_cmd::run(cli.home, cli.manifest, command),
     }
 }

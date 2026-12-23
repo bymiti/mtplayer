@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "set": "37.2.13-36r2-4d7268a-829c076",
+  "set": "37.3.10-36r7-7599293-16fa3c4",
   "licenses": {
     "android-sdk-license": {
       "reviewed_text_sha1": "efa68a6b3c661d18699d5c026771d5911cdc2f83",
@@ -14,24 +14,24 @@
   "packages": [
     {
       "path": "emulator",
-      "revision": "37.2.13",
+      "revision": "37.3.10",
       "channel": "channel-0",
       "license": "android-sdk-license",
       "repository_xml": "https://dl.google.com/android/repository/repository2-3.xml",
-      "url": "https://dl.google.com/android/repository/emulator-windows_x64-16740729.zip",
-      "size": 455344678,
-      "sha1": "4d7268aa7787c640ad892844e6c9a5f159e91ad3",
+      "url": "https://dl.google.com/android/repository/emulator-windows_x64-16970787.zip",
+      "size": 456613348,
+      "sha1": "7599293267e61ce67423f87848ff8219da09258b",
       "probe": "emulator.exe"
     },
     {
-      "path": "system-images;android-36;default;x86_64",
-      "revision": "2",
+      "path": "system-images;android-36;google_apis_playstore;x86_64",
+      "revision": "7",
       "channel": "channel-0",
       "license": "android-sdk-license",
-      "repository_xml": "https://dl.google.com/android/repository/sys-img/android/sys-img2-3.xml",
-      "url": "https://dl.google.com/android/repository/sys-img/android/x86_64-36_r02.zip",
-      "size": 844217077,
-      "sha1": "829c076e8ff448a336097ae25a355b495ba36e2c",
+      "repository_xml": "https://dl.google.com/android/repository/sys-img/google_apis_playstore/sys-img2-3.xml",
+      "url": "https://dl.google.com/android/repository/sys-img/google_apis_playstore/x86_64-36_r07.zip",
+      "size": 1924689206,
+      "sha1": "16fa3c441d29fde6c9eea2f766eecf77032d68b4",
       "probe": "system.img"
     }
   ],

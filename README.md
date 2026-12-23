@@ -1,5 +1,34 @@
 # MTPlayer
-Try to create something that can replace existing android emulator for Windows
+An Android player for Windows that aims to replace MuMuPlayer and BlueStacks. It
+runs on Google's own emulator and Android image, with the Play Store, and it also
+installs app files.
+
+It is at an early stage. There is one instance, controlled from the command line, in
+the emulator's own window. Key mapping, a player window and several instances are
+[planned](plans/261223-1809-mtplayer-player-parity/plan.md).
+
+## Playing
+
+```text
+mtp sdk install          once: download Google's emulator and Android image
+mtp play                 start Android with the Play Store
+mtp play game.apk        install an app file and open it
+mtp play com.some.game   open an installed app
+mtp stop                 shut Android down
+```
+
+- **App files:** APK, XAPK, APKS and APKM. Installing a newer file keeps the app's data.
+- **Processors:** apps with x86_64 or arm64-v8a code run. An app with only 32-bit code
+  is refused.
+- **Using an SDK you already have:** `mtp play --sdk <folder>` runs the newest Google
+  Play image in an Android SDK on this PC, such as `%LOCALAPPDATA%\Android\Sdk`, and
+  only reads it. An instance stays with the image it was created with.
+- **Needs:** the Windows Hypervisor Platform feature turned on.
+- **Network ports:** 5600, 5601 and 8600, and 5700 if the SDK has an `adb.exe`.
+  MTPlayer connects to them only on this PC. If one is taken, `mtp play` says so and
+  stops.
+- **Your data** is in `<home>/instances/main`. Deleting that folder while Android is
+  stopped deletes every app and login in it.
 
 ## Installing Google's packages
 
@@ -38,7 +67,7 @@ stable or no longer served, and 1 for anything else.
 
 Everything stays in one home folder. It is the `--home` flag if given, then the
 `MTPLAYER_HOME` environment variable, then `%LOCALAPPDATA%\MTPlayer`. MTPlayer
-never uses or writes your own Android SDK.
+never writes to your own Android SDK, and reads it only with `mtp play --sdk`.
 
 ```text
 <home>/
@@ -49,10 +78,11 @@ never uses or writes your own Android SDK.
   staging/                     extractions in progress
   downloads/                   zips and partial files; zips go after a finished install
   licenses/<id>.json           your acceptance records
-  tools/magisk/<tag>/magisk    the Magisk binary, used only for resetprop
+  tools/magisk/<tag>/magisk    the Magisk binary (the Google Play image can't use it)
+  instances/main/              the Android instance: its disk, settings and logs
 ```
 
-A set id such as `37.2.13-36r2-4d7268a-829c076` names the emulator revision, the
+A set id such as `37.3.10-36r7-7599293-16fa3c4` names the emulator revision, the
 Android API level and image revision, and the start of each pinned zip's SHA-1.
 A new pin is therefore always a new root, and a root is never changed once it is
 ready, because instances point at its files. A root holds Google's packages and
