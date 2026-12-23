@@ -50,15 +50,16 @@ that license.
 
 ## Rust dependencies
 
-`mtp.exe` and `pin-update.exe` compile in 111 third-party Rust crates on Windows x64.
+`mtp.exe` and `pin-update.exe` compile in 151 third-party Rust crates on Windows x64.
 This summary comes from `cargo metadata`, and it counts different spellings of the
 same terms together.
 
 | License terms | Crates |
 | --- | --- |
-| MIT or Apache-2.0 | 86 |
+| MIT or Apache-2.0 | 103 |
 | Unlicense or MIT | 9 |
-| MIT | 7 |
+| MIT | 27 |
+| Apache-2.0 | 3 |
 | ISC (`rustls-webpki`, `untrusted`) | 2 |
 | Apache-2.0 or ISC or MIT (`rustls`) | 1 |
 | BSD-2-Clause or Apache-2.0 or MIT (`zerocopy`) | 1 |

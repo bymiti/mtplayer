@@ -1,4 +1,4 @@
-//! Runs one Android instance on Google's stock emulator, and installs and opens apps in it.
+//! Runs Android instances on Google's stock emulator, and installs and opens apps in it.
 //! It only reads the SDK root it is given; everything it writes goes under the MTPlayer home.
 #![deny(unsafe_code)]
 
@@ -10,7 +10,7 @@ mod windows;
 use std::path::PathBuf;
 
 pub use app::{AppPackage, is_package_name};
-pub use instance::{Android, Instance, Sdk};
+pub use instance::{Android, DEFAULT_INSTANCE, Endpoint, Instance, Sdk};
 
 /// Why an instance or an app could not run.
 #[derive(Debug, thiserror::Error)]

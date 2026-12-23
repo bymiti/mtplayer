@@ -64,6 +64,8 @@ Set by the user on 2026-12-23:
   the `default` image choice and "no proprietary ARM translator", because
   Google's image contains one. It also drops the proposal to build on Kemu.
 - APK files must install too, not only Play Store apps.
+- Use is for development and experiments with games. The next goal is to bring MuMu's game
+  features into MTPlayer, starting with key mapping and mirrored actions.
 - Commits may be pushed. GitHub Actions is off for the repo, and the tests run
   locally before each push.
 
@@ -117,18 +119,19 @@ The numbers are proposals until the user confirms them.
 | # | Phase | Exit gate | Status |
 | --- | --- | --- | --- |
 | 1 | [Google Play image and first command](phase-01-play-image-and-first-command.md): `mtp play` and `mtp stop` | an ARM64 game installs and opens with one command, and stopping leaves no process behind | built; the pinned download still needs the user's license acceptance |
-| 2 | Real games: the user's list, the frame-rate gap, and Quick Boot for the slow start | criteria 1, 2 and 5 pass | needs the list |
-| 3 | Player window: key-map editor, WASD, mouse look, gamepad, full screen. First compare a child window, an overlay and shared memory | criteria 3 and 4 pass, except macros | pending |
-| 4 | Daily use: Vietnamese text, clipboard, file drop, crash recovery, backup, updates | criteria 7 and 9 pass | pending |
-| 5 | Instances: daemon, clone, input sync, macros, manager GUI | criterion 6 and the macro part of criterion 4 pass | pending |
+| 2 | [Game controls and several instances](phase-02-game-controls-and-instances.md): key maps, mouse look, aimed skills, recordings, clones, mirrored input | each works in a running game, in two instances at once | built; needs the user's play test |
+| 3 | Real games: the user's list, heavy games on more than one core, and Quick Boot | criteria 1, 2 and 5 pass | needs the list |
+| 4 | Player window: a clean full-screen window, a key-map editor with the mouse, gamepad, FPS display | criteria 3 and 4 pass | pending |
+| 5 | Daily use: manager GUI, Vietnamese text, clipboard, file drop, crash recovery, updates | criteria 6, 7 and 9 pass | pending |
 | 6 | Installer, clean uninstall, license check, public release | every criterion passes | pending |
 
 ## Key risks
 
 - **Games refuse to run.** Emulator checks and strict Play Integrity verdicts can't
   be fixed here, and MTPlayer will not bypass them.
-- **Frame rate.** The first 3D test on an ARM64 build averaged 51 FPS, below the
-  60 FPS target.
+- **One core.** The stock emulator gives several cores mismatched clocks, so Android runs
+  best with one. A light 3D game holds 60 FPS that way, and a heavy one may not. A patched
+  engine would fix it, which the "no source builds" decision rules out.
 - **License.** See the consequence under [Decisions](#decisions).
 - **Google can change or withdraw packages.** The November emulator pin was gone
   from the stable channel by December. Installed copies keep working.

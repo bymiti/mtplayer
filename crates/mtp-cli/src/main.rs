@@ -1,5 +1,6 @@
 //! The `mtp` command line.
 
+mod control_cmd;
 mod play_cmd;
 mod prompt;
 mod sdk_cmd;
@@ -32,7 +33,20 @@ enum Command {
     /// Start Android, and install and open an app in it.
     Play(PlayArgs),
     /// Shut Android down.
-    Stop,
+    Stop(StopArgs),
+    /// Show every Android instance.
+    List,
+    /// Copy a stopped instance with its apps, data and logins to a new one.
+    Clone {
+        /// The instance to copy.
+        from: String,
+        /// The new instance's name.
+        to: String,
+    },
+    /// Play with keyboard and mouse, and copy the input to other instances.
+    Controls(ControlsArgs),
+    /// Play an operation that was recorded with F9 in `mtp controls`.
+    Replay(ReplayArgs),
     /// Manage Google's packages and the Magisk binary.
     Sdk {
         #[command(subcommand)]
@@ -49,6 +63,49 @@ struct PlayArgs {
     /// only read.
     #[arg(long, value_name = "DIR")]
     sdk: Option<PathBuf>,
+    /// The instance to use. A new name creates one. Repeat it to do the same in several.
+    #[arg(long, value_name = "NAME", default_value = mtp_engine::DEFAULT_INSTANCE)]
+    instance: Vec<String>,
+    /// How many processor cores Android gets, from its next start on. One is the default and
+    /// usually the fastest. The README says why.
+    #[arg(long, value_name = "N")]
+    cores: Option<u32>,
+}
+
+#[derive(Args)]
+struct StopArgs {
+    /// The instances to stop.
+    #[arg(default_value = mtp_engine::DEFAULT_INSTANCE)]
+    instance: Vec<String>,
+    /// Stop every running instance.
+    #[arg(long, conflicts_with = "instance")]
+    all: bool,
+}
+
+#[derive(Args)]
+struct ControlsArgs {
+    /// The instance whose window you play in.
+    #[arg(long, value_name = "NAME", default_value = mtp_engine::DEFAULT_INSTANCE)]
+    instance: String,
+    /// An instance that gets the same input. Repeat it for several.
+    #[arg(long, value_name = "NAME")]
+    mirror: Vec<String>,
+    /// The key map to use. By default it is the one of the app on screen.
+    #[arg(long, value_name = "NAME", value_parser = control_cmd::parse_name)]
+    keys: Option<String>,
+}
+
+#[derive(Args)]
+struct ReplayArgs {
+    /// The operation. It has the name of the key map it was recorded with.
+    #[arg(value_parser = control_cmd::parse_name)]
+    name: String,
+    /// The instance to play it in. Repeat it for several.
+    #[arg(long, value_name = "NAME", default_value = mtp_engine::DEFAULT_INSTANCE)]
+    instance: Vec<String>,
+    /// How many times to play it.
+    #[arg(long, default_value_t = 1, value_parser = clap::value_parser!(u32).range(1..))]
+    times: u32,
 }
 
 #[derive(Subcommand)]
@@ -139,7 +196,11 @@ fn main() -> ExitCode {
     let cli = Cli::parse();
     match cli.command {
         Command::Play(args) => play_cmd::play(cli.home, cli.manifest, args),
-        Command::Stop => play_cmd::stop(cli.home),
+        Command::Stop(args) => play_cmd::stop(cli.home, args),
+        Command::List => play_cmd::list(cli.home),
+        Command::Clone { from, to } => play_cmd::clone(cli.home, &from, &to),
+        Command::Controls(args) => control_cmd::controls(cli.home, args),
+        Command::Replay(args) => control_cmd::replay(cli.home, args),
         Command::Sdk { command } => sdk_cmd::run(cli.home, cli.manifest, command),
     }
 }

@@ -5,8 +5,8 @@ Goal: an ad-free Windows Android player as good as MuMuPlayer and BlueStacks.
 the decisions.
 
 It runs on Google's stock emulator and Google Play image, by the user's decision.
-Built so far: `mtp sdk` (`mtp-sdk`: download and license gate), and `mtp play` and
-`mtp stop` (`mtp-engine`: instance and app files; `mtp-adb`: ADB client). `README.md`
+Built so far: `mtp-sdk` (download and license gate), `mtp-engine` (instances and app
+files), `mtp-adb` (ADB client) and `mtp-control` (key maps, mirroring, recordings). `README.md`
 owns the user-facing behaviour. The superseded `plans/261101-1256-mtplayer-engine/plan.md` keeps the evidence and
 the decisions that the new plan lists as kept.
 
@@ -55,6 +55,15 @@ the decisions that the new plan lists as kept.
   driver's files, not uninstall items.
 - The Google Play image is a `user` build: no `adb root`, no `resetprop`. adbd wants
   the key in `ANDROID_EMULATOR_HOME/adbkey`, which `mtp-adb` creates per instance.
+- Android boots with one core on purpose. With more, the vCPUs' TSCs differ, the guest
+  kernel falls back to HPET, and over 90% of its CPU time goes to clock reads (6.4 s
+  against 0.12 s for 20,000). `clocksource=acpi_pm` was no better. A real fix needs a
+  patched engine.
+- The simulated motion sensors keep part of a core busy, so they are off.
+- The game's picture is the child window of class `subWin` in the window titled
+  `Android Emulator - <name>:<console port>`. gRPC touches arrive over `streamInputEvent`.
+- Never send test input to the desktop while the user is at the PC. Check
+  `GetLastInputInfo` and the foreground window first.
 - Clear the inherit flag on every handle before spawning the emulator. A caller's
   pipe can arrive as a stray copy too, not only as standard output.
 
