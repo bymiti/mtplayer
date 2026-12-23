@@ -1,10 +1,14 @@
 # MTPlayer
 
-Rust workspace that provisions the stock Android emulator and system image
-from Google's SDK repository and runs isolated instances of it on Windows.
-`README.md` owns the user-facing behaviour and the known limitations;
-`plans/261101-1256-mtplayer-engine/plan.md` owns the phases and the
-validation log, whose recorded decisions are settled.
+Goal: an ad-free Windows Android player as good as MuMuPlayer and BlueStacks.
+`plans/261223-1809-mtplayer-player-parity/plan.md` owns the goal, the phases and
+the decisions.
+
+It runs on Google's stock emulator and Google Play image, by the user's decision.
+Built so far: `mtp sdk` (`mtp-sdk`: download and license gate), and `mtp play` and
+`mtp stop` (`mtp-engine`: instance and app files; `mtp-adb`: ADB client). `README.md`
+owns the user-facing behaviour. The superseded `plans/261101-1256-mtplayer-engine/plan.md` keeps the evidence and
+the decisions that the new plan lists as kept.
 
 ## Hard rules
 
@@ -49,9 +53,18 @@ validation log, whose recorded decisions are settled.
   all instances (`127.0.0.1:6402`).
 - Booting with `-gpu host` updates NVIDIA's own caches; those are the
   driver's files, not uninstall items.
+- The Google Play image is a `user` build: no `adb root`, no `resetprop`. adbd wants
+  the key in `ANDROID_EMULATOR_HOME/adbkey`, which `mtp-adb` creates per instance.
+- Clear the inherit flag on every handle before spawning the emulator. A caller's
+  pipe can arrive as a stray copy too, not only as standard output.
 
 ## Build and test
 
+- GitHub Actions is off for this repo. Run `cargo fmt --check`, `cargo clippy` and the
+  tests locally before every push.
+- On miti-b550 Rust is not installed system-wide. A toolchain lives in the ignored
+  `.tmp/tools` (`. .tmp/tools/env.sh` in Git Bash): `x86_64-pc-windows-gnu` plus
+  w64devkit, which needs an empty `libgcc_eh.a` next to its `libgcc.a`.
 - ureq 3 routes every request through one proxy taken from
   `ALL_PROXY`/`HTTPS_PROXY`/`HTTP_PROXY`, so `cargo test` fails on the
   loopback fixture when any is set. Clear them before testing.

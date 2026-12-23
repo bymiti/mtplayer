@@ -1,7 +1,7 @@
 ---
 title: "MTPlayer: Android emulator manager for Windows on Google's emulator"
 description: "A free, commercially usable Windows Android emulator for app testing, built as a manager, testing-tools and identity layer over Google's stock emulator and Android 16 SDK image, to replace MuMuPlayer, LDPlayer and BlueStacks."
-status: pending
+status: superseded
 priority: P2
 effort: "17-25 full-time weeks plus 25% slack (21-31 weeks); about 10-15 months at half time"
 branch: main
@@ -12,6 +12,12 @@ created: 2026-11-01
 ---
 
 # MTPlayer: Android emulator manager for Windows on Google's emulator
+
+> **Superseded on 2026-12-23.** The user changed the goal to a player as good as
+> MuMuPlayer or BlueStacks. The
+> [player plan](../261223-1809-mtplayer-player-parity/plan.md) owns the goal, the
+> phases and the open decisions. The evidence and `mtp sdk` results here stay
+> valid.
 
 ## Outcome
 
